@@ -161,9 +161,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 /* ---------- dock ---------- */
 .dock{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;justify-content:center;pointer-events:none}
 .dock-in{pointer-events:auto;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(14,18,28,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.55)}
-.nav{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1.6px;color:var(--muted);cursor:pointer}
+.nav{display:flex;align-items:center;gap:6px;padding:12px 14px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1.6px;color:var(--muted);cursor:pointer}
 .nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav.active{color:#fff;background:linear-gradient(120deg,var(--ember),var(--ember2));box-shadow:0 8px 20px rgba(255,59,92,.35)}
+
+.cz-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.cz-slot{padding:12px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);text-align:center;cursor:pointer;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:1.4px}
+.cz-slot img{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 8px;image-rendering:pixelated}
+.cz-slot.active{border-color:var(--ember);color:#fff;box-shadow:0 0 18px rgba(255,59,92,.35)}
+.cz-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px}
+.cz-ico{aspect-ratio:1;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px}
+.cz-ico img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}
+.cz-ico.sel{border-color:var(--cyan);box-shadow:0 0 14px rgba(61,225,255,.4)}
 </style>
 </head>
 <body>
@@ -308,6 +317,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   </section>
 </main>
 
+<!-- ============ CUSTOMIZE ============ -->
+<main class="wrap hidden" id="tab-custom">
+  <div class="label"><span>FLOATING BUTTON ICONS</span><b>CUSTOMIZE</b></div>
+  <div class="cz-slots" id="cz-slots"></div>
+  <div class="label"><span>CHOOSE ICON</span><b id="cz-sel-name">--</b></div>
+  <div class="card"><div class="cz-grid" id="cz-grid"></div></div>
+</main>
+
 <!-- ============ DOCK ============ -->
 <nav class="dock"><div class="dock-in">
   <div class="nav active" id="nav-home" onclick="switchTab(0)">
@@ -315,6 +332,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   </div>
   <div class="nav" id="nav-settings" onclick="switchTab(1)">
     <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>CONTROLS
+  </div>
+  <div class="nav" id="nav-custom" onclick="switchTab(2)">
+    <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>CUSTOMIZE
   </div>
 </div></nav>
 
@@ -328,6 +348,8 @@ function switchTab(idx){
   $('tab-settings').classList.toggle('hidden',idx!==1);
   $('nav-home').classList.toggle('active',idx===0);
   $('nav-settings').classList.toggle('active',idx===1);
+  $('tab-custom').classList.toggle('hidden',idx!==2);
+  $('nav-custom').classList.toggle('active',idx===2);
   window.scrollTo(0,0);
 }
 
@@ -399,6 +421,42 @@ function stepVal(id,step,key,tag,unit){
   var e=$(id);e.value=Math.max(Number(e.min),Math.min(Number(e.max),Number(e.value)+step));
   onSettingChange(key,e.value,tag,unit);
 }
+
+/* ===== Customize: icons ===== */
+/* Add every new icon filename here. The SAME file must exist in the APK assets/icons/ folder and in the GitHub repo icons/ folder. */
+var ICONS=['rex_cold.png','rex_eye_alt.png','rex_runner_start.png'];
+var ICON_DEFAULTS={Freeze:'rex_cold.png',Ghost:'rex_eye_alt.png',Teleport:'rex_runner_start.png'};
+var iconState={Freeze:ICON_DEFAULTS.Freeze,Ghost:ICON_DEFAULTS.Ghost,Teleport:ICON_DEFAULTS.Teleport};
+var czSlot='Freeze';
+function czRender(){
+  var s=$('cz-slots');s.innerHTML='';
+  ['Freeze','Ghost','Teleport'].forEach(function(n){
+    var d=document.createElement('div');d.className='cz-slot'+(n===czSlot?' active':'');
+    var im=document.createElement('img');im.src='icons/'+iconState[n];im.alt='';
+    d.appendChild(im);d.appendChild(document.createTextNode(n.toUpperCase()));
+    d.onclick=function(){czSlot=n;czRender()};s.appendChild(d);
+  });
+  var g=$('cz-grid');g.innerHTML='';
+  ICONS.forEach(function(f){
+    var d=document.createElement('div');d.className='cz-ico'+(iconState[czSlot]===f?' sel':'');
+    var im=document.createElement('img');im.src='icons/'+f;im.alt=f;d.appendChild(im);
+    d.onclick=function(){czPick(f)};g.appendChild(d);
+  });
+  $('cz-sel-name').textContent=czSlot.toUpperCase();
+}
+function czPick(f){
+  var ok=safeCall('setIcon',czSlot,f);
+  if(ok===false){return}
+  iconState[czSlot]=f;czRender();
+}
+function czLoad(){
+  ['Freeze','Ghost','Teleport'].forEach(function(n){
+    var v=safeCall('getIcon',n,ICON_DEFAULTS[n]);
+    if(typeof v==='string'&&v)iconState[n]=v;
+  });
+  czRender();
+}
+czRender();czLoad();
 </script>
 </body>
 </html>
