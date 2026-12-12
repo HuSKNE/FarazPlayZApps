@@ -1,1 +1,417 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#f5f2fb"><title>FARAZPLAYZ | Control Studio</title><style>:root{--page:#f5f2fb;--surface:#ffffff;--surface2:#faf8ff;--ink:#211a32;--muted:#887f9a;--purple:#7650d8;--purple2:#a58ae9;--pale:#eee8fb;--line:#e9e2f4;--green:#219b70;--orange:#c18432;--red:#d95375}*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}html,body{min-height:100%;background:var(--page);color:var(--ink);overflow-x:hidden}body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse at 100% 0%,#e8defa 0%,transparent 34%),linear-gradient(180deg,#f8f6fc 0%,#f1edf8 100%) fixed}button{font:inherit;color:inherit}.header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(13px + env(safe-area-inset-top,0px)) 18px 13px;background:rgba(255,255,255,.88);backdrop-filter:blur(22px);border-bottom:1px solid rgba(118,80,216,.12);box-shadow:0 5px 22px rgba(49,31,87,.045)}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#bda9f0,#714bd0);border:3px solid #fff;box-shadow:0 0 0 1px #d9c9f5,0 5px 17px rgba(112,75,201,.22);font-size:15px;font-weight:1000;color:white}.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.brand-name{font-size:18px;font-weight:1000;letter-spacing:1.35px;color:#30224a}.brand-sub{font-size:9px;color:#9588aa;letter-spacing:2px;margin-top:4px;font-weight:850}.version{font-size:9px;font-weight:900;color:#6b4ac0;background:#f1ebfc;border:1px solid #dfd2f6;padding:8px 10px;border-radius:30px;white-space:nowrap}.container{padding:18px 17px;display:flex;flex-direction:column;gap:16px;max-width:720px;margin:0 auto}.section-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:950;letter-spacing:1.15px;color:#776b8d;padding:0 2px}.section-head strong{color:var(--purple);font-size:9px;letter-spacing:1px}.card{background:var(--surface);border:1px solid #ebe5f4;border-radius:21px;overflow:hidden;box-shadow:0 7px 23px rgba(48,31,79,.055)}.permission{display:flex;align-items:center;justify-content:space-between;padding:14px;gap:10px;min-height:76px}.perm-left{display:flex;align-items:center;gap:12px;min-width:0}.perm-icon,.feature-icon{width:43px;height:43px;flex:none;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f2edfc,#e9e0fa);border:1px solid #e5d9f7;color:#7650d8}.perm-icon svg,.feature-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.perm-title{font-size:12px;font-weight:900;color:#302642}.perm-desc{font-size:9px;color:#938aa1;margin-top:4px;line-height:1.4}.status{font-size:8px;font-weight:950;letter-spacing:.3px;padding:6px 8px;border-radius:8px;white-space:nowrap;background:#fff0f3;color:var(--red);border:1px solid #f5d5df}.granted{background:#eaf8f1;color:var(--green);border-color:#d0eddf}.divider{height:1px;background:#f0ebf6;margin:0 14px}.actions{display:flex;gap:10px}.action{height:51px;border:0;border-radius:15px;flex:1;font-size:11px;font-weight:950;letter-spacing:.55px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}.action svg{width:14px;height:14px;fill:currentColor}.start{color:white;background:linear-gradient(110deg,#7952d4,#9a7ae6);box-shadow:0 8px 19px rgba(118,80,216,.22)}.stop{background:#fff;border:1px solid #e2d9f0;color:#7153b1;box-shadow:0 5px 14px rgba(49,31,87,.04)}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 7px 12px;text-align:center}.stat-label{font-size:8px;color:#9b91aa;font-weight:950;letter-spacing:.8px}.stat-value{font-size:20px;font-weight:1000;margin:6px 0 1px;color:#322447}.unit{font-size:9px;color:#a69caf}.chart{height:90px;padding:0 14px 8px}.chart svg{width:100%;height:100%;overflow:visible}.chart-foot{display:flex;justify-content:space-between;padding:8px 15px 14px;font-size:9px;color:#948aa4;font-weight:850}.sys-top{display:flex;align-items:center;justify-content:space-between;padding:16px}.temp{font-size:24px;font-weight:1000;color:#bd853d;margin-top:3px}.sys-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 8px;text-align:center}.pill{font-size:9px;padding:6px 10px;border-radius:20px;background:#f1ebfc;border:1px solid #e1d5f6;color:#7650c7;font-weight:950}.load-bars{display:flex;align-items:flex-end;gap:4px;height:20px;margin-top:6px}.load-bars i{display:block;width:6px;border-radius:4px;background:#eee8f5}.load-bars i.on{background:#b18ae7;box-shadow:0 0 7px #b18ae755}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:space-around;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(22px);border-top:1px solid #e7def2;box-shadow:0 -7px 24px rgba(50,32,83,.06)}.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;color:#a198af;font-size:9px;font-weight:950;cursor:pointer;letter-spacing:.7px}.nav-ico{width:48px;height:34px;border-radius:12px;display:grid;place-items:center;background:#f6f2fb;border:1px solid #eee7f6}.nav-ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav-tab.active{color:#704bc5}.nav-tab.active .nav-ico{background:linear-gradient(135deg,#7952d4,#9b7be4);border-color:#8e6cdb;box-shadow:0 5px 14px rgba(118,80,216,.23);color:white}.filter{display:flex;padding:4px;border-radius:30px;background:#f1ecf8;border:1px solid #e6def0;gap:4px}.filter button{flex:1;border:0;background:transparent;color:#91869f;padding:9px 4px;border-radius:24px;font-size:10px;font-weight:950}.filter button.active{background:#fff;color:#714bc7;box-shadow:0 3px 10px rgba(59,39,93,.09)}.accordion-head{display:flex;align-items:center;justify-content:space-between;padding:15px;cursor:pointer;gap:10px}.feature-left{display:flex;align-items:center;gap:12px;min-width:0}.feature-title{font-size:13px;font-weight:950;color:#332746}.feature-desc{font-size:9px;color:#978da5;margin-top:4px;line-height:1.4}.arrow{color:#8b7da1;font-size:12px}.accordion-content{padding:0 14px 15px;display:flex;flex-direction:column;gap:11px}.slider-card,.toggle-card{background:#faf8fd;border:1px solid #eee8f5;border-radius:14px;padding:12px}.slider-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:900;color:#514463;margin-bottom:11px}.value{color:#704bc5;background:#f0eafb;border:1px solid #e1d5f6;border-radius:8px;padding:4px 8px;font-size:9px}.range-row{display:flex;align-items:center;gap:10px}.step{width:31px;height:31px;flex:none;border-radius:9px;background:#f0eafb;border:1px solid #e1d5f6;color:#704bc5;font-size:18px;font-weight:900}input[type=range]{width:100%;accent-color:#805bd4}.toggle-card{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:900;color:#4b405c}.switch{width:43px;height:24px;border-radius:20px;background:#ddd6e8;padding:3px;transition:.2s;cursor:pointer}.switch:after{content:"";display:block;width:18px;height:18px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0002}.switch.active{background:#805bd4}.switch.active:after{transform:translateX(19px)}.info{padding:14px 15px;background:#f4effc;border:1px solid #e6daf8;border-radius:16px}.info h3{font-size:10px;color:#7650c7;letter-spacing:1px;margin-bottom:9px}.info p{font-size:10px;line-height:1.55;color:#726783;margin-top:5px}.hidden{display:none!important}button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}button:active{transform:scale(.975);filter:brightness(1.03)}@media(min-width:600px){.container{padding:23px 22px}}@media(max-width:360px){.brand-name{font-size:16px}.version{font-size:8px;padding:6px 8px}.stats{padding-left:3px;padding-right:3px}.stat-value{font-size:17px}.container{padding:15px 13px}}</style></head><body><header class="header"><div class="brand"><div class="logo" aria-label="FARAZPLAYZ logo"><img src="https://instasize.com/api/image/66496b27378c9b36348b207a5021b859b76f4d811e640e87e506fb70f1e1135b.png" alt="FARAZPLAYZ" onerror="this.style.display='none';this.parentElement.textContent='FP';"></div><div><div class="brand-name">FARAZPLAYZ</div><div class="brand-sub">CONTROL STUDIO</div></div></div><div class="version">● BUILD 01</div></header><main class="container" id="tab-home"><div class="section-head"><span>ACCESS MANAGEMENT</span><strong>FARAZPLAYZ</strong></div><section class="card"><div class="permission" onclick="AndroidApp.requestPermission(1)"><div class="perm-left"><div class="perm-icon"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></div><div><div class="perm-title">Floating Window</div><div class="perm-desc">Allow the app to display its floating menu.</div></div></div><span class="status" id="badge-overlay">NOT GRANTED</span></div><div class="divider"></div><div class="permission" onclick="AndroidApp.requestPermission(2)"><div class="perm-left"><div class="perm-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="perm-title">VPN Connection</div><div class="perm-desc">Allow the app to create a VPN connection.</div></div></div><span class="status" id="badge-vpn">NOT GRANTED</span></div><div class="divider"></div><div class="permission" onclick="AndroidApp.requestPermission(3)"><div class="perm-left"><div class="perm-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div><div class="perm-title">Notifications</div><div class="perm-desc">Allow app notifications on this device.</div></div></div><span class="status" id="badge-noti">NOT GRANTED</span></div></section><div class="actions"><button class="action start" onclick="AndroidApp.startService()"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> START</button><button class="action stop" onclick="AndroidApp.stopService()"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg> STOP</button></div><div class="section-head"><span>NETWORK OVERVIEW</span><strong id="tag-ping-status">35 ms ●</strong></div><section class="card"><div class="stats"><div><div class="stat-label">MIN</div><div class="stat-value" id="val-min" style="color:var(--green)">28</div><div class="unit">ms</div></div><div><div class="stat-label">AVERAGE</div><div class="stat-value" id="val-avg" style="color:var(--orange)">45</div><div class="unit">ms</div></div><div><div class="stat-label">MAX</div><div class="stat-value" id="val-max" style="color:var(--red)">136</div><div class="unit">ms</div></div><div><div class="stat-label">JITTER</div><div class="stat-value" id="val-jitter" style="color:var(--cyan)">13</div><div class="unit">ms</div></div></div><div class="chart"><svg id="svg-chart" viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31e6a1" stop-opacity=".28"/><stop offset="1" stop-color="#31e6a1" stop-opacity="0"/></linearGradient></defs><path id="svg-bg" fill="url(#fill)"/><path id="svg-path" fill="none" stroke="#31e6a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chart-foot"><span>● NETWORK HISTORY</span><span id="tag-quality" style="color:var(--green)">● GOOD</span></div></section><div class="section-head"><span>DEVICE HEALTH</span><span class="pill" id="tag-sys-status">NORMAL</span></div><section class="card"><div class="sys-top"><div class="perm-left"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div><div class="perm-desc">CPU TEMPERATURE</div><div class="temp" id="val-cpu-temp">38°C</div></div></div><div style="text-align:right"><div class="perm-desc">CPU LOAD</div><div class="load-bars" id="load-bars-grid"><i class="on" style="height:8px"></i><i class="on" style="height:12px"></i><i class="on" style="height:16px"></i><i style="height:20px"></i></div></div></div><div class="divider"></div><div class="sys-grid"><div><div class="stat-label">CPU USAGE</div><div class="stat-value" id="val-cpu-usage">57%</div><div class="unit">Usage</div></div><div><div class="stat-label">RAM USAGE</div><div class="stat-value" id="val-ram-usage" style="color:var(--cyan)">2373 MB</div><div class="unit">Memory</div></div><div><div class="stat-label">BATTERY TEMP</div><div class="stat-value" id="val-bat-temp" style="color:var(--orange)">36°C</div><div class="unit">Temperature</div></div></div></section></main><main class="container hidden" id="tab-settings"><div class="section-head"><span>FEATURE SETTINGS</span><strong>CONFIGURATION</strong></div><div class="filter" id="filters"><button class="active" onclick="setFilter(0,this)">ALL</button><button onclick="setFilter(1,this)">STANDARD</button><button onclick="setFilter(2,this)">ADVANCED</button></div><section class="card standard-item"><div class="accordion-head" onclick="toggleAcc('acc-lock','arr-lock')"><div class="feature-left"><div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><div class="feature-title">Lock Floating Controls</div><div class="feature-desc">Keep floating controls in a fixed position.</div></div></div><span class="arrow" id="arr-lock">▼</span></div><div class="accordion-content hidden" id="acc-lock"><div class="toggle-card"><span>Lock floating control position</span><div class="switch" id="sw-lock-position" onclick="toggleSettingSwitch(this,'lock_position')"></div></div><div class="feature-desc">When enabled, floating controls cannot be moved.</div></div></section><section class="card standard-item"><div class="accordion-head" onclick="toggleAcc('acc1','arr1')"><div class="feature-left"><div class="feature-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg></div><div><div class="feature-title">Freeze</div><div class="feature-desc">Configure the Freeze control appearance.</div></div></div><span class="arrow" id="arr1">▲</span></div><div class="accordion-content" id="acc1"><div class="slider-card"><div class="slider-head"><span>Button Size</span><span class="value" id="tag-s1">70 dp</span></div><div class="range-row"><button class="step" onclick="stepVal('sl1',-5,'size_freeze','tag-s1',' dp')">−</button><input type="range" id="sl1" min="30" max="200" value="70" oninput="onSettingChange('size_freeze',this.value,'tag-s1',' dp')"><button class="step" onclick="stepVal('sl1',5,'size_freeze','tag-s1',' dp')">+</button></div></div><div class="slider-card"><div class="slider-head"><span>Opacity</span><span class="value" id="tag-s2">100%</span></div><div class="range-row"><button class="step" onclick="stepVal('sl2',-5,'opacity_freeze','tag-s2','%')">−</button><input type="range" id="sl2" min="20" max="100" value="100" oninput="onSettingChange('opacity_freeze',this.value,'tag-s2','%')"><button class="step" onclick="stepVal('sl2',5,'opacity_freeze','tag-s2','%')">+</button></div></div><div class="toggle-card"><span>Show Freeze Control</span><div class="switch active" id="sw-show-freeze" onclick="toggleSettingSwitch(this,'show_freeze')"></div></div><div class="toggle-card"><span>Sound Effects</span><div class="switch active" id="sw-sound" onclick="toggleSettingSwitch(this,'sound_enabled')"></div></div></div></section><section class="card standard-item"><div class="accordion-head" onclick="toggleAcc('acc2','arr2')"><div class="feature-left"><div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div><div><div class="feature-title">Ghost</div><div class="feature-desc">Configure the Ghost control appearance.</div></div></div><span class="arrow" id="arr2">▼</span></div><div class="accordion-content hidden" id="acc2"><div class="slider-card"><div class="slider-head"><span>Button Size</span><span class="value" id="tag-s3">70 dp</span></div><div class="range-row"><button class="step" onclick="stepVal('sl3',-5,'size_ghost','tag-s3',' dp')">−</button><input type="range" id="sl3" min="30" max="200" value="70" oninput="onSettingChange('size_ghost',this.value,'tag-s3',' dp')"><button class="step" onclick="stepVal('sl3',5,'size_ghost','tag-s3',' dp')">+</button></div></div><div class="slider-card"><div class="slider-head"><span>Opacity</span><span class="value" id="tag-s3-op">100%</span></div><div class="range-row"><button class="step" onclick="stepVal('sl3-op',-5,'opacity_ghost','tag-s3-op','%')">−</button><input type="range" id="sl3-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_ghost',this.value,'tag-s3-op','%')"><button class="step" onclick="stepVal('sl3-op',5,'opacity_ghost','tag-s3-op','%')">+</button></div></div><div class="toggle-card"><span>Show Ghost Control</span><div class="switch active" id="sw-show-ghost" onclick="toggleSettingSwitch(this,'show_ghost')"></div></div></div></section><section class="card advanced-item"><div class="accordion-head" onclick="toggleAcc('acc3','arr3')"><div class="feature-left"><div class="feature-icon" style="color:var(--orange)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><div><div class="feature-title">Teleport</div><div class="feature-desc">Configure the Teleport control appearance.</div></div></div><span class="arrow" id="arr3">▼</span></div><div class="accordion-content hidden" id="acc3"><div class="slider-card"><div class="slider-head"><span>Button Size</span><span class="value" id="tag-s4">70 dp</span></div><div class="range-row"><button class="step" onclick="stepVal('sl4',-5,'size_teleport','tag-s4',' dp')">−</button><input type="range" id="sl4" min="30" max="200" value="70" oninput="onSettingChange('size_teleport',this.value,'tag-s4',' dp')"><button class="step" onclick="stepVal('sl4',5,'size_teleport','tag-s4',' dp')">+</button></div></div><div class="slider-card"><div class="slider-head"><span>Opacity</span><span class="value" id="tag-s4-op">100%</span></div><div class="range-row"><button class="step" onclick="stepVal('sl4-op',-5,'opacity_teleport','tag-s4-op','%')">−</button><input type="range" id="sl4-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_teleport',this.value,'tag-s4-op','%')"><button class="step" onclick="stepVal('sl4-op',5,'opacity_teleport','tag-s4-op','%')">+</button></div></div><div class="toggle-card"><span>Show Teleport Control</span><div class="switch active" id="sw-show-teleport" onclick="toggleSettingSwitch(this,'show_teleport')"></div></div></div></section><section class="card standard-item"><div class="accordion-head" onclick="toggleAcc('acc4','arr4')"><div class="feature-left"><div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div><div><div class="feature-title">Floating Menu Bar</div><div class="feature-desc">Adjust the size and visibility of the menu bar.</div></div></div><span class="arrow" id="arr4">▼</span></div><div class="accordion-content hidden" id="acc4"><div class="slider-card"><div class="slider-head"><span>Menu Bar Size</span><span class="value" id="tag-s5">260 dp</span></div><div class="range-row"><button class="step" onclick="stepVal('sl5',-10,'size_bar','tag-s5',' dp')">−</button><input type="range" id="sl5" min="120" max="400" value="260" oninput="onSettingChange('size_bar',this.value,'tag-s5',' dp')"><button class="step" onclick="stepVal('sl5',10,'size_bar','tag-s5',' dp')">+</button></div></div><div class="slider-card"><div class="slider-head"><span>Opacity</span><span class="value" id="tag-s5-op">100%</span></div><div class="range-row"><button class="step" onclick="stepVal('sl5-op',-5,'opacity_bar','tag-s5-op','%')">−</button><input type="range" id="sl5-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_bar',this.value,'tag-s5-op','%')"><button class="step" onclick="stepVal('sl5-op',5,'opacity_bar','tag-s5-op','%')">+</button></div></div></section><section class="info"><h3>IMPORTANT INFORMATION</h3><p>• Settings are applied through the connected Android application.</p><p>• Use the app responsibly and follow the game's rules and terms of service.</p></section></main><nav class="bottom-nav"><div class="nav-tab active" id="nav-home" onclick="switchTab(0)"><div class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>OVERVIEW</span></div><div class="nav-tab" id="nav-settings" onclick="switchTab(1)"><div class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><span>CONTROLS</span></div></nav><script>function safeCall(name,...args){try{if(window.AndroidApp&&typeof AndroidApp[name]==='function')return AndroidApp[name](...args);console.warn('Android bridge method unavailable:',name)}catch(e){console.error(e)}}function switchTab(idx){safeCall('playSound');document.getElementById('tab-home').classList.toggle('hidden',idx!==0);document.getElementById('tab-settings').classList.toggle('hidden',idx!==1);document.getElementById('nav-home').classList.toggle('active',idx===0);document.getElementById('nav-settings').classList.toggle('active',idx===1)}function updatePermissions(overlay,vpn,noti){[['badge-overlay',overlay],['badge-vpn',vpn],['badge-noti',noti]].forEach(([id,ok])=>{let e=document.getElementById(id);if(!e)return;e.textContent=ok?'GRANTED':'NOT GRANTED';e.className='status'+(ok?' granted':'')})}function updatePingData(last,min,avg,max,jitter,history){let el=document.getElementById('tag-ping-status');el.textContent=last+' ms ●';el.style.color=last<70?'var(--green)':last<120?'var(--orange)':'var(--red)';document.getElementById('val-min').textContent=min;document.getElementById('val-avg').textContent=avg;document.getElementById('val-max').textContent=max;document.getElementById('val-jitter').textContent=jitter;let q=document.getElementById('tag-quality');q.textContent='● '+(last<70?'GOOD':last<120?'AVERAGE':'POOR');q.style.color=last<70?'var(--green)':last<120?'var(--orange)':'var(--red)';if(!Array.isArray(history)||history.length<2)return;let w=300,h=70,pts=history.map((v,i)=>({x:i*w/(history.length-1),y:h-Math.min(Math.max((Number(v)/150)*h,10),h-10)}));let d='M '+pts.map(p=>p.x+' '+p.y).join(' L ');document.getElementById('svg-path').setAttribute('d',d);document.getElementById('svg-bg').setAttribute('d',d+' L '+w+' '+h+' L 0 '+h+' Z')}function updateSystemData(cpuTemp,cpuUsage,ramUsage,batTemp){document.getElementById('val-cpu-temp').textContent=cpuTemp+'°C';document.getElementById('val-cpu-usage').textContent=cpuUsage+'%';document.getElementById('val-ram-usage').textContent=ramUsage+' MB';document.getElementById('val-bat-temp').textContent=batTemp+'°C';let bars=document.querySelectorAll('#load-bars-grid i'),count=Math.ceil(Math.max(0,Math.min(100,cpuUsage))/100*4);bars.forEach((b,i)=>b.classList.toggle('on',i<count));let t=document.getElementById('tag-sys-status');t.textContent=cpuTemp>48?'HOT':cpuTemp>40?'WARM':'NORMAL';t.style.color=cpuTemp>48?'var(--red)':cpuTemp>40?'var(--orange)':'var(--green)'}function onSettingChange(key,val,tagId,unit){let tag=document.getElementById(tagId);if(tag)tag.textContent=val+unit;if(key.startsWith('size_')||key.startsWith('opacity_'))scheduleSettingCommit(key,String(val));else safeCall('updateSetting',key,String(val))}let __settingDebounce={};function scheduleSettingCommit(key,val){clearTimeout(__settingDebounce[key]);__settingDebounce[key]=setTimeout(()=>safeCall('updateSetting',key,val),180)}function toggleSettingSwitch(el,key){safeCall('playSound');el.classList.toggle('active');safeCall('updateSetting',key,String(el.classList.contains('active')))}function setSwitchState(id,active){let e=document.getElementById(id);if(e)e.classList.toggle('active',!!active)}function setSliderValue(id,val,tagId,unit){let e=document.getElementById(id),t=document.getElementById(tagId);if(e)e.value=val;if(t)t.textContent=val+unit}function loadSettingsFromAndroid(showF,sizeF,opF,sound,showG,sizeG,opG,showT,sizeT,opT,lockPos,sizeBar,opacityBar){setSwitchState('sw-show-freeze',showF);setSwitchState('sw-sound',sound);setSwitchState('sw-show-ghost',showG);setSwitchState('sw-show-teleport',showT);setSwitchState('sw-lock-position',lockPos);setSliderValue('sl1',sizeF,'tag-s1',' dp');setSliderValue('sl2',opF,'tag-s2','%');setSliderValue('sl3',sizeG,'tag-s3',' dp');setSliderValue('sl3-op',opG,'tag-s3-op','%');setSliderValue('sl4',sizeT,'tag-s4',' dp');setSliderValue('sl4-op',opT,'tag-s4-op','%');setSliderValue('sl5',sizeBar,'tag-s5',' dp');setSliderValue('sl5-op',opacityBar,'tag-s5-op','%')}function toggleAcc(id,arrId){safeCall('playSound');let e=document.getElementById(id),a=document.getElementById(arrId);e.classList.toggle('hidden');a.textContent=e.classList.contains('hidden')?'▼':'▲'}function setFilter(type,btn){safeCall('playSound');document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.standard-item').forEach(e=>e.classList.toggle('hidden',type===2));document.querySelectorAll('.advanced-item').forEach(e=>e.classList.toggle('hidden',type===1))}function stepVal(id,step,key,tag,unit){safeCall('playSound');let e=document.getElementById(id);e.value=Math.max(Number(e.min),Math.min(Number(e.max),Number(e.value)+step));onSettingChange(key,e.value,tag,unit)}updatePingData(35,28,45,136,13,[32,38,29,46,41,53,35,48,42,61,39,35]);</script><div id="upd-test" style="position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"><div style="width:82%;max-width:340px;background:#0f1a14;border:1px solid #1f6b3f;border-radius:16px;padding:22px 20px;text-align:center;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6);"><div style="font-size:13px;letter-spacing:2px;color:#3ddc84;margin-bottom:8px;">UPDATE CHECK #2</div><div style="font-size:18px;font-weight:700;margin-bottom:8px;">New version loaded!</div><div style="font-size:13px;color:#a9c4b4;line-height:1.5;margin-bottom:16px;">Green dialog = test version 3 from GitHub Pages. If you see this, the second update reached the app.</div><button onclick="document.getElementById('upd-test').style.display='none'" style="width:100%;padding:11px;border:0;border-radius:10px;background:#1fa65a;color:#fff;font-size:14px;font-weight:700;">OK</button></div></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<title>FARAZPLAYZ | Control Studio</title>
+<style>
+:root{
+  --bg:#05070c;
+  --bg2:#0a0e17;
+  --glass:rgba(255,255,255,.045);
+  --glass2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09);
+  --ink:#f3f5fa;
+  --muted:#7f8aa3;
+  --dim:#4c566d;
+  --ember:#ff3b5c;
+  --ember2:#ff8a3d;
+  --cyan:#3de1ff;
+  --green:#2ee6a6;
+  --amber:#ffc24a;
+  --red:#ff4d6d;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);overflow-x:hidden}
+body{
+  padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));
+  background:
+    radial-gradient(520px 320px at 100% -4%,rgba(255,59,92,.20),transparent 70%),
+    radial-gradient(460px 300px at -10% 18%,rgba(61,225,255,.11),transparent 70%),
+    linear-gradient(180deg,#05070c 0%,#080b13 100%) fixed;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.hidden{display:none!important}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:50;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px;
+  background:linear-gradient(180deg,rgba(5,7,12,.96),rgba(5,7,12,.70) 70%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.top-in{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 10px 9px 9px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{
+  width:46px;height:46px;flex:none;border-radius:50%;padding:2px;
+  background:conic-gradient(from 210deg,var(--ember),var(--ember2),var(--cyan),var(--ember));
+  box-shadow:0 0 18px rgba(255,59,92,.35);
+}
+.logo-in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0b0f19;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff}
+.logo-in img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-name{font-size:15px;font-weight:900;letter-spacing:2px;line-height:1.1}
+.brand-sub{font-size:8.5px;letter-spacing:3.2px;color:var(--muted);font-weight:700;margin-top:4px}
+.live{
+  display:flex;align-items:center;gap:6px;flex:none;
+  font-size:8.5px;font-weight:800;letter-spacing:1.4px;color:var(--ember2);
+  padding:8px 11px;border-radius:999px;background:rgba(255,138,61,.10);border:1px solid rgba(255,138,61,.28);
+}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--ember2);box-shadow:0 0 8px var(--ember2);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:640px;margin:0 auto;padding:6px 14px 0;display:flex;flex-direction:column;gap:14px}
+.label{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 0;font-size:9.5px;font-weight:800;letter-spacing:2.2px;color:var(--muted)}
+.label b{font-weight:800;color:var(--ember2);letter-spacing:1.4px;font-size:9px}
+.card{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(160deg,var(--glass2),var(--glass));
+  border:1px solid var(--line);
+  box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* ---------- hero gauge ---------- */
+.hero{padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.gauge{position:relative;width:196px;height:196px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.g-track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:11}
+.g-fill{fill:none;stroke:var(--green);stroke-width:11;stroke-linecap:round;stroke-dasharray:0 999;transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1),stroke .4s;filter:drop-shadow(0 0 9px currentColor)}
+.g-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.g-num{font-size:46px;font-weight:900;letter-spacing:-1px;line-height:1}
+.g-unit{font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:700}
+.g-q{margin-top:6px;font-size:9px;font-weight:900;letter-spacing:2px;padding:5px 11px;border-radius:999px;background:rgba(46,230,166,.12);border:1px solid rgba(46,230,166,.3);color:var(--green)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.chip{padding:10px 4px;border-radius:16px;text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.chip small{display:block;font-size:7.5px;letter-spacing:1.6px;color:var(--muted);font-weight:800}
+.chip strong{display:block;font-size:17px;font-weight:900;margin-top:5px}
+.chip em{font-style:normal;font-size:8px;color:var(--dim)}
+
+/* ---------- start / stop ---------- */
+.ctrl{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+.btn{height:58px;border-radius:19px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:900;letter-spacing:2px;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn svg{width:15px;height:15px;fill:currentColor}
+.btn.start{color:#fff;background:linear-gradient(120deg,var(--ember),var(--ember2));box-shadow:0 12px 26px rgba(255,59,92,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.stop{color:var(--ink);background:var(--glass);border:1px solid var(--line)}
+
+/* ---------- access tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{padding:14px 8px 12px;border-radius:20px;text-align:center;background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line);cursor:pointer;transition:transform .12s}
+.tile:active{transform:scale(.96)}
+.tile svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile .t-name{font-size:10px;font-weight:800;margin-top:8px;letter-spacing:.4px}
+.tile .t-desc{font-size:8px;color:var(--muted);margin-top:3px;line-height:1.35}
+.status{display:inline-block;margin-top:9px;font-size:7.5px;font-weight:900;letter-spacing:1px;padding:5px 7px;border-radius:999px;background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.32);color:var(--red)}
+.status.granted{background:rgba(46,230,166,.12);border-color:rgba(46,230,166,.34);color:var(--green)}
+
+/* ---------- history bars ---------- */
+.hist{padding:16px 14px 12px}
+.bars{height:84px;display:flex;align-items:flex-end;gap:5px}
+.bars i{flex:1;min-width:3px;border-radius:5px 5px 2px 2px;background:var(--green);opacity:.9;transition:height .4s}
+.hist-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--muted)}
+
+/* ---------- device health ---------- */
+.health{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hcell{padding:14px;border-radius:20px;background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line)}
+.hcell small{display:block;font-size:8px;letter-spacing:1.7px;color:var(--muted);font-weight:800}
+.hcell strong{display:block;font-size:22px;font-weight:900;margin-top:7px}
+.hcell.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.seg{display:flex;gap:4px;align-items:flex-end;height:26px}
+.seg i{width:9px;border-radius:3px;background:rgba(255,255,255,.09)}
+.seg i.on{background:linear-gradient(180deg,var(--ember2),var(--ember));box-shadow:0 0 8px rgba(255,59,92,.55)}
+.pill{font-size:9px;font-weight:900;letter-spacing:1.5px;padding:5px 11px;border-radius:999px;background:rgba(46,230,166,.12);border:1px solid rgba(46,230,166,.3);color:var(--green)}
+
+/* ---------- settings ---------- */
+.seg-filter{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.seg-filter button{flex:1;padding:10px 4px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:1.4px;color:var(--muted)}
+.seg-filter button.active{color:#fff;background:linear-gradient(120deg,var(--ember),var(--ember2));box-shadow:0 6px 16px rgba(255,59,92,.3)}
+.acc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 14px;cursor:pointer}
+.acc-l{display:flex;align-items:center;gap:12px;min-width:0}
+.f-ico{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(61,225,255,.09);border:1px solid rgba(61,225,255,.24);color:var(--cyan)}
+.f-ico.hot{background:rgba(255,138,61,.10);border-color:rgba(255,138,61,.3);color:var(--ember2)}
+.f-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f-title{font-size:13px;font-weight:800}
+.f-desc{font-size:9px;color:var(--muted);margin-top:4px;line-height:1.4}
+.arrow{font-size:11px;color:var(--muted)}
+.acc-body{padding:0 14px 15px;display:flex;flex-direction:column;gap:10px}
+.box{padding:13px;border-radius:17px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.box-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700}
+.val{font-size:10px;font-weight:900;color:var(--cyan);padding:4px 9px;border-radius:999px;background:rgba(61,225,255,.10);border:1px solid rgba(61,225,255,.25)}
+.rr{display:flex;align-items:center;gap:10px;margin-top:12px}
+.step{width:34px;height:34px;flex:none;border-radius:12px;background:var(--glass2);border:1px solid var(--line);font-size:18px;font-weight:700;line-height:1;display:grid;place-items:center}
+.step:active{background:rgba(255,59,92,.25)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.12);outline:none;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--ember);box-shadow:0 0 12px rgba(255,59,92,.65)}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:13px;border-radius:17px;background:rgba(0,0,0,.28);border:1px solid var(--line);font-size:11px;font-weight:700;gap:10px}
+.switch{position:relative;width:46px;height:26px;flex:none;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--line);transition:background .2s;cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfd6e6;transition:transform .2s,background .2s}
+.switch.active{background:linear-gradient(120deg,var(--ember),var(--ember2));border-color:transparent}
+.switch.active::after{transform:translateX(20px);background:#fff}
+.note{padding:16px;border-radius:20px;background:rgba(255,194,74,.06);border:1px solid rgba(255,194,74,.2)}
+.note h3{font-size:9.5px;letter-spacing:2px;color:var(--amber);margin-bottom:9px;font-weight:900}
+.note p{font-size:10px;color:#b8bfd0;line-height:1.55;margin-top:5px}
+
+/* ---------- dock ---------- */
+.dock{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;justify-content:center;pointer-events:none}
+.dock-in{pointer-events:auto;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(14,18,28,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.nav{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1.6px;color:var(--muted);cursor:pointer}
+.nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav.active{color:#fff;background:linear-gradient(120deg,var(--ember),var(--ember2));box-shadow:0 8px 20px rgba(255,59,92,.35)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand">
+    <div class="logo"><div class="logo-in"><img src="https://instasize.com/api/image/66496b27378c9b36348b207a5021b859b76f4d811e640e87e506fb70f1e1135b.png" alt="FARAZPLAYZ" onerror="this.style.display='none';this.parentElement.textContent='FP';"></div></div>
+    <div><div class="brand-name">FARAZPLAYZ</div><div class="brand-sub">CONTROL STUDIO</div></div>
+  </div>
+  <div class="live"><i></i>BUILD 01</div>
+</div></header>
+
+<!-- ============ OVERVIEW ============ -->
+<main class="wrap" id="tab-home">
+
+  <div class="label"><span>CONNECTION</span><b id="tag-ping-status">-- ms</b></div>
+  <section class="card hero">
+    <div class="gauge">
+      <svg viewBox="0 0 140 140"><circle class="g-track" cx="70" cy="70" r="58"/><circle class="g-fill" id="g-fill" cx="70" cy="70" r="58"/></svg>
+      <div class="g-center"><div class="g-num" id="g-num">--</div><div class="g-unit">MS PING</div><div class="g-q" id="tag-quality">WAITING</div></div>
+    </div>
+    <div class="chips">
+      <div class="chip"><small>MIN</small><strong id="val-min" style="color:var(--green)">--</strong><em>ms</em></div>
+      <div class="chip"><small>AVG</small><strong id="val-avg" style="color:var(--amber)">--</strong><em>ms</em></div>
+      <div class="chip"><small>MAX</small><strong id="val-max" style="color:var(--red)">--</strong><em>ms</em></div>
+      <div class="chip"><small>JITTER</small><strong id="val-jitter" style="color:var(--cyan)">--</strong><em>ms</em></div>
+    </div>
+  </section>
+
+  <div class="ctrl">
+    <button class="btn start" onclick="safeCall('startService')"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>START</button>
+    <button class="btn stop" onclick="safeCall('stopService')"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>STOP</button>
+  </div>
+
+  <div class="label"><span>ACCESS</span><b>TAP TO GRANT</b></div>
+  <div class="tiles">
+    <div class="tile" onclick="safeCall('requestPermission',1)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M8 4v5"/></svg>
+      <div class="t-name">Overlay</div><div class="t-desc">Show floating menu</div>
+      <span class="status" id="badge-overlay">NOT GRANTED</span>
+    </div>
+    <div class="tile" onclick="safeCall('requestPermission',2)">
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div class="t-name">VPN</div><div class="t-desc">Create VPN link</div>
+      <span class="status" id="badge-vpn">NOT GRANTED</span>
+    </div>
+    <div class="tile" onclick="safeCall('requestPermission',3)">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <div class="t-name">Alerts</div><div class="t-desc">App notifications</div>
+      <span class="status" id="badge-noti">NOT GRANTED</span>
+    </div>
+  </div>
+
+  <div class="label"><span>NETWORK HISTORY</span><b id="hist-last">LIVE</b></div>
+  <section class="card hist">
+    <div class="bars" id="hist-bars"></div>
+    <div class="hist-foot"><span>OLDER</span><span>LATEST</span></div>
+  </section>
+
+  <div class="label"><span>DEVICE HEALTH</span><span class="pill" id="tag-sys-status">NORMAL</span></div>
+  <div class="health">
+    <div class="hcell"><small>CPU TEMP</small><strong id="val-cpu-temp" style="color:var(--amber)">--</strong></div>
+    <div class="hcell"><small>BATTERY TEMP</small><strong id="val-bat-temp" style="color:var(--ember2)">--</strong></div>
+    <div class="hcell"><small>CPU USAGE</small><strong id="val-cpu-usage">--</strong></div>
+    <div class="hcell"><small>RAM USAGE</small><strong id="val-ram-usage" style="color:var(--cyan)">--</strong></div>
+    <div class="hcell wide"><div><small>CPU LOAD</small></div><div class="seg" id="load-bars-grid"><i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:24px"></i></div></div>
+  </div>
+</main>
+
+<!-- ============ CONTROLS ============ -->
+<main class="wrap hidden" id="tab-settings">
+  <div class="label"><span>FEATURE SETTINGS</span><b>CONFIGURATION</b></div>
+  <div class="seg-filter" id="filters">
+    <button class="active" onclick="setFilter(0,this)">ALL</button>
+    <button onclick="setFilter(1,this)">STANDARD</button>
+    <button onclick="setFilter(2,this)">ADVANCED</button>
+  </div>
+
+  <section class="card standard-item">
+    <div class="acc-head" onclick="toggleAcc('acc-lock','arr-lock')">
+      <div class="acc-l"><div class="f-ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div><div class="f-title">Lock Floating Controls</div><div class="f-desc">Keep floating controls in a fixed position.</div></div></div>
+      <span class="arrow" id="arr-lock">▼</span>
+    </div>
+    <div class="acc-body hidden" id="acc-lock">
+      <div class="tog"><span>Lock floating control position</span><div class="switch" id="sw-lock-position" onclick="toggleSettingSwitch(this,'lock_position')"></div></div>
+      <div class="f-desc">When enabled, floating controls cannot be moved.</div>
+    </div>
+  </section>
+
+  <section class="card standard-item">
+    <div class="acc-head" onclick="toggleAcc('acc1','arr1')">
+      <div class="acc-l"><div class="f-ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></div>
+      <div><div class="f-title">Freeze</div><div class="f-desc">Configure the Freeze control appearance.</div></div></div>
+      <span class="arrow" id="arr1">▲</span>
+    </div>
+    <div class="acc-body" id="acc1">
+      <div class="box"><div class="box-head"><span>Button Size</span><span class="val" id="tag-s1">70 dp</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl1',-5,'size_freeze','tag-s1',' dp')">−</button><input type="range" id="sl1" min="30" max="200" value="70" oninput="onSettingChange('size_freeze',this.value,'tag-s1',' dp')"><button class="step" onclick="stepVal('sl1',5,'size_freeze','tag-s1',' dp')">+</button></div></div>
+      <div class="box"><div class="box-head"><span>Opacity</span><span class="val" id="tag-s2">100%</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl2',-5,'opacity_freeze','tag-s2','%')">−</button><input type="range" id="sl2" min="20" max="100" value="100" oninput="onSettingChange('opacity_freeze',this.value,'tag-s2','%')"><button class="step" onclick="stepVal('sl2',5,'opacity_freeze','tag-s2','%')">+</button></div></div>
+      <div class="tog"><span>Show Freeze Control</span><div class="switch active" id="sw-show-freeze" onclick="toggleSettingSwitch(this,'show_freeze')"></div></div>
+      <div class="tog"><span>Sound Effects</span><div class="switch active" id="sw-sound" onclick="toggleSettingSwitch(this,'sound_enabled')"></div></div>
+    </div>
+  </section>
+
+  <section class="card standard-item">
+    <div class="acc-head" onclick="toggleAcc('acc2','arr2')">
+      <div class="acc-l"><div class="f-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div><div class="f-title">Ghost</div><div class="f-desc">Configure the Ghost control appearance.</div></div></div>
+      <span class="arrow" id="arr2">▼</span>
+    </div>
+    <div class="acc-body hidden" id="acc2">
+      <div class="box"><div class="box-head"><span>Button Size</span><span class="val" id="tag-s3">70 dp</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl3',-5,'size_ghost','tag-s3',' dp')">−</button><input type="range" id="sl3" min="30" max="200" value="70" oninput="onSettingChange('size_ghost',this.value,'tag-s3',' dp')"><button class="step" onclick="stepVal('sl3',5,'size_ghost','tag-s3',' dp')">+</button></div></div>
+      <div class="box"><div class="box-head"><span>Opacity</span><span class="val" id="tag-s3-op">100%</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl3-op',-5,'opacity_ghost','tag-s3-op','%')">−</button><input type="range" id="sl3-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_ghost',this.value,'tag-s3-op','%')"><button class="step" onclick="stepVal('sl3-op',5,'opacity_ghost','tag-s3-op','%')">+</button></div></div>
+      <div class="tog"><span>Show Ghost Control</span><div class="switch active" id="sw-show-ghost" onclick="toggleSettingSwitch(this,'show_ghost')"></div></div>
+    </div>
+  </section>
+
+  <section class="card advanced-item">
+    <div class="acc-head" onclick="toggleAcc('acc3','arr3')">
+      <div class="acc-l"><div class="f-ico hot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg></div>
+      <div><div class="f-title">Teleport</div><div class="f-desc">Configure the Teleport control appearance.</div></div></div>
+      <span class="arrow" id="arr3">▼</span>
+    </div>
+    <div class="acc-body hidden" id="acc3">
+      <div class="box"><div class="box-head"><span>Button Size</span><span class="val" id="tag-s4">70 dp</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl4',-5,'size_teleport','tag-s4',' dp')">−</button><input type="range" id="sl4" min="30" max="200" value="70" oninput="onSettingChange('size_teleport',this.value,'tag-s4',' dp')"><button class="step" onclick="stepVal('sl4',5,'size_teleport','tag-s4',' dp')">+</button></div></div>
+      <div class="box"><div class="box-head"><span>Opacity</span><span class="val" id="tag-s4-op">100%</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl4-op',-5,'opacity_teleport','tag-s4-op','%')">−</button><input type="range" id="sl4-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_teleport',this.value,'tag-s4-op','%')"><button class="step" onclick="stepVal('sl4-op',5,'opacity_teleport','tag-s4-op','%')">+</button></div></div>
+      <div class="tog"><span>Show Teleport Control</span><div class="switch active" id="sw-show-teleport" onclick="toggleSettingSwitch(this,'show_teleport')"></div></div>
+    </div>
+  </section>
+
+  <section class="card standard-item">
+    <div class="acc-head" onclick="toggleAcc('acc4','arr4')">
+      <div class="acc-l"><div class="f-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></div>
+      <div><div class="f-title">Floating Menu Bar</div><div class="f-desc">Adjust the size and visibility of the menu bar.</div></div></div>
+      <span class="arrow" id="arr4">▼</span>
+    </div>
+    <div class="acc-body hidden" id="acc4">
+      <div class="box"><div class="box-head"><span>Menu Bar Size</span><span class="val" id="tag-s5">260 dp</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl5',-10,'size_bar','tag-s5',' dp')">−</button><input type="range" id="sl5" min="120" max="400" value="260" oninput="onSettingChange('size_bar',this.value,'tag-s5',' dp')"><button class="step" onclick="stepVal('sl5',10,'size_bar','tag-s5',' dp')">+</button></div></div>
+      <div class="box"><div class="box-head"><span>Opacity</span><span class="val" id="tag-s5-op">100%</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl5-op',-5,'opacity_bar','tag-s5-op','%')">−</button><input type="range" id="sl5-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_bar',this.value,'tag-s5-op','%')"><button class="step" onclick="stepVal('sl5-op',5,'opacity_bar','tag-s5-op','%')">+</button></div></div>
+    </div>
+  </section>
+
+  <section class="note">
+    <h3>IMPORTANT INFORMATION</h3>
+    <p>• Settings are applied through the connected Android application.</p>
+    <p>• Use the app responsibly and follow the game's rules and terms of service.</p>
+  </section>
+</main>
+
+<!-- ============ DOCK ============ -->
+<nav class="dock"><div class="dock-in">
+  <div class="nav active" id="nav-home" onclick="switchTab(0)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>OVERVIEW
+  </div>
+  <div class="nav" id="nav-settings" onclick="switchTab(1)">
+    <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>CONTROLS
+  </div>
+</div></nav>
+
+<script>
+function safeCall(name){var args=Array.prototype.slice.call(arguments,1);try{if(window.AndroidApp&&typeof AndroidApp[name]==='function')return AndroidApp[name].apply(AndroidApp,args);console.warn('Android bridge method unavailable:',name)}catch(e){console.error(e)}}
+function $(id){return document.getElementById(id)}
+
+function switchTab(idx){
+  safeCall('playSound');
+  $('tab-home').classList.toggle('hidden',idx!==0);
+  $('tab-settings').classList.toggle('hidden',idx!==1);
+  $('nav-home').classList.toggle('active',idx===0);
+  $('nav-settings').classList.toggle('active',idx===1);
+  window.scrollTo(0,0);
+}
+
+function updatePermissions(overlay,vpn,noti){
+  [['badge-overlay',overlay],['badge-vpn',vpn],['badge-noti',noti]].forEach(function(p){
+    var e=$(p[0]);if(!e)return;
+    var ok=(p[1]===true||p[1]===1||p[1]==='true'||p[1]==='1');
+    e.textContent=ok?'GRANTED':'NOT GRANTED';
+    e.className='status'+(ok?' granted':'');
+  });
+}
+
+function pingColor(v){return v<70?'var(--green)':v<120?'var(--amber)':'var(--red)'}
+function pingWord(v){return v<70?'GOOD':v<120?'AVERAGE':'POOR'}
+function updatePingData(last,min,avg,max,jitter,history){
+  last=Number(last);
+  var col=pingColor(last);
+  var t=$('tag-ping-status');if(t){t.textContent=last+' ms';t.style.color=col}
+  var n=$('g-num');if(n){n.textContent=last;n.style.color=col}
+  var f=$('g-fill');
+  if(f){var C=2*Math.PI*58,p=Math.max(0.04,Math.min(1,last/150));f.style.strokeDasharray=(C*p)+' '+C;f.style.stroke=col;f.style.color=col}
+  var q=$('tag-quality');
+  if(q){q.textContent=pingWord(last);q.style.color=col;q.style.borderColor=col;q.style.background='transparent'}
+  var set=function(id,v){var e=$(id);if(e)e.textContent=v};
+  set('val-min',min);set('val-avg',avg);set('val-max',max);set('val-jitter',jitter);
+  if(!Array.isArray(history)||history.length<1)return;
+  var box=$('hist-bars');if(!box)return;
+  var list=history.slice(-24),html='';
+  for(var i=0;i<list.length;i++){var v=Number(list[i]);var h=Math.max(8,Math.min(100,v/150*100));html+='<i style="height:'+h+'%;background:'+pingColor(v)+'"></i>'}
+  box.innerHTML=html;
+}
+
+function updateSystemData(cpuTemp,cpuUsage,ramUsage,batTemp){
+  var set=function(id,v){var e=$(id);if(e)e.textContent=v};
+  set('val-cpu-temp',cpuTemp+'°C');set('val-cpu-usage',cpuUsage+'%');set('val-ram-usage',ramUsage+' MB');set('val-bat-temp',batTemp+'°C');
+  var bars=document.querySelectorAll('#load-bars-grid i'),pct=Math.max(0,Math.min(100,Number(cpuUsage)||0)),count=Math.ceil(pct/100*bars.length);
+  for(var i=0;i<bars.length;i++)bars[i].classList.toggle('on',i<count);
+  var t=$('tag-sys-status');
+  if(t){var c=Number(cpuTemp);var col=c>48?'var(--red)':c>40?'var(--amber)':'var(--green)';t.textContent=c>48?'HOT':c>40?'WARM':'NORMAL';t.style.color=col;t.style.borderColor=col;t.style.background='transparent'}
+}
+
+var __settingDebounce={};
+function scheduleSettingCommit(key,val){clearTimeout(__settingDebounce[key]);__settingDebounce[key]=setTimeout(function(){safeCall('updateSetting',key,val)},180)}
+function onSettingChange(key,val,tagId,unit){
+  var tag=$(tagId);if(tag)tag.textContent=val+unit;
+  if(key.indexOf('size_')===0||key.indexOf('opacity_')===0)scheduleSettingCommit(key,String(val));
+  else safeCall('updateSetting',key,String(val));
+}
+function toggleSettingSwitch(el,key){safeCall('playSound');el.classList.toggle('active');safeCall('updateSetting',key,String(el.classList.contains('active')))}
+function setSwitchState(id,active){var e=$(id);if(e)e.classList.toggle('active',!!active)}
+function setSliderValue(id,val,tagId,unit){var e=$(id),t=$(tagId);if(e)e.value=val;if(t)t.textContent=val+unit}
+function loadSettingsFromAndroid(showF,sizeF,opF,sound,showG,sizeG,opG,showT,sizeT,opT,lockPos,sizeBar,opacityBar){
+  setSwitchState('sw-show-freeze',showF);setSwitchState('sw-sound',sound);setSwitchState('sw-show-ghost',showG);setSwitchState('sw-show-teleport',showT);setSwitchState('sw-lock-position',lockPos);
+  setSliderValue('sl1',sizeF,'tag-s1',' dp');setSliderValue('sl2',opF,'tag-s2','%');
+  setSliderValue('sl3',sizeG,'tag-s3',' dp');setSliderValue('sl3-op',opG,'tag-s3-op','%');
+  setSliderValue('sl4',sizeT,'tag-s4',' dp');setSliderValue('sl4-op',opT,'tag-s4-op','%');
+  setSliderValue('sl5',sizeBar,'tag-s5',' dp');setSliderValue('sl5-op',opacityBar,'tag-s5-op','%');
+}
+function toggleAcc(id,arrId){safeCall('playSound');var e=$(id),a=$(arrId);e.classList.toggle('hidden');a.textContent=e.classList.contains('hidden')?'▼':'▲'}
+function setFilter(type,btn){
+  safeCall('playSound');
+  document.querySelectorAll('#filters button').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.querySelectorAll('.standard-item').forEach(function(e){e.classList.toggle('hidden',type===2)});
+  document.querySelectorAll('.advanced-item').forEach(function(e){e.classList.toggle('hidden',type===1)});
+}
+function stepVal(id,step,key,tag,unit){
+  safeCall('playSound');
+  var e=$(id);e.value=Math.max(Number(e.min),Math.min(Number(e.max),Number(e.value)+step));
+  onSettingChange(key,e.value,tag,unit);
+}
+</script>
+</body>
+</html>
