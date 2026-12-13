@@ -173,6 +173,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .cz-ico{aspect-ratio:1;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px}
 .cz-ico img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}
 .cz-ico.sel{border-color:var(--cyan);box-shadow:0 0 14px rgba(61,225,255,.4)}
+.tgt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tgt-item{padding:14px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);text-align:center;cursor:pointer;color:var(--muted)}
+.tgt-item b{display:block;font-size:12px;font-weight:900;color:#e9edf5;letter-spacing:.3px}
+.tgt-item small{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.tgt-item.active{border-color:var(--cyan);background:rgba(61,225,255,.08);box-shadow:0 0 18px rgba(61,225,255,.28)}
+.tgt-item.active small{color:var(--cyan);background:rgba(61,225,255,.14)}
+.tgt-item.active small::before{content:'\2713 '}
 </style>
 </head>
 <body>
@@ -206,6 +213,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     <button class="btn start" onclick="safeCall('startService')"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>START</button>
     <button class="btn stop" onclick="safeCall('stopService')"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>STOP</button>
   </div>
+
+  <div class="label"><span>VPN ROUTING TARGET</span><b>SELECT GAME</b></div>
+  <section class="card" style="padding:14px"><div class="tgt" id="tgt">
+    <div class="tgt-item" onclick="setTarget(0)"><b>Free Fire</b><small>FF NORMAL</small></div>
+    <div class="tgt-item" onclick="setTarget(1)"><b>Free Fire MAX</b><small>FF MAX</small></div>
+    <div class="tgt-item" onclick="setTarget(2)"><b>Free Fire India</b><small>FF INDIA</small></div>
+  </div></section>
 
   <div class="label"><span>ACCESS</span><b>TAP TO GRANT</b></div>
   <div class="tiles">
@@ -551,6 +565,13 @@ function czLoad(){
   czRender();
 }
 czRender();czLoad();
+
+/* ===== VPN routing target ===== */
+var curTarget=0;
+function renderTarget(){var n=document.querySelectorAll('#tgt .tgt-item');for(var i=0;i<n.length;i++)n[i].classList.toggle('active',i===curTarget)}
+function setTarget(i){safeCall('playSound');var ok=safeCall('setTarget',i);if(ok===false)return;curTarget=i;renderTarget()}
+function loadTarget(){var v=safeCall('getTarget');if(typeof v==='number'&&v>=0&&v<=2)curTarget=v;renderTarget()}
+renderTarget();loadTarget();
 </script>
 </body>
 </html>
